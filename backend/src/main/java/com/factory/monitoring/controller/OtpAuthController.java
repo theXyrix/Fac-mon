@@ -4,8 +4,6 @@ import com.factory.monitoring.domain.OtpVerification;
 import com.factory.monitoring.dto.LoginResponse;
 import com.factory.monitoring.service.AuthService;
 import com.factory.monitoring.service.OtpService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,8 +14,6 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth/otp")
 public class OtpAuthController {
-
-    private static final Logger log = LoggerFactory.getLogger(OtpAuthController.class);
 
     @Autowired
     private OtpService otpService;

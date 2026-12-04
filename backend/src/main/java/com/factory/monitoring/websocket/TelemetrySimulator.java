@@ -1,14 +1,9 @@
 package com.factory.monitoring.websocket;
 
 import com.factory.monitoring.domain.Machine;
-import com.factory.monitoring.domain.TelemetryLog;
-import com.factory.monitoring.domain.Alert;
 import com.factory.monitoring.config.TelemetryConfig;
-import com.factory.monitoring.domain.Machine;
-import com.factory.monitoring.domain.TelemetryLog;
 import com.factory.monitoring.repository.AlertRepository;
 import com.factory.monitoring.repository.MachineRepository;
-import com.factory.monitoring.repository.TelemetryLogRepository;
 import com.factory.monitoring.service.TelemetryService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -36,7 +31,6 @@ public class TelemetrySimulator {
 
     private final TelemetryConfig        config;
     private final MachineRepository      machineRepository;
-    private final TelemetryLogRepository telemetryLogRepository;
     private final AlertRepository        alertRepository;
     private final TelemetryService       telemetryService;
     private final MachineWebSocketHandler webSocketHandler;
@@ -48,13 +42,11 @@ public class TelemetrySimulator {
 
     public TelemetrySimulator(TelemetryConfig config,
                               MachineRepository machineRepository,
-                              TelemetryLogRepository telemetryLogRepository,
                               AlertRepository alertRepository,
                               TelemetryService telemetryService,
                               MachineWebSocketHandler webSocketHandler) {
         this.config = config;
         this.machineRepository      = machineRepository;
-        this.telemetryLogRepository = telemetryLogRepository;
         this.alertRepository        = alertRepository;
         this.telemetryService       = telemetryService;
         this.webSocketHandler       = webSocketHandler;
@@ -181,10 +173,5 @@ public class TelemetrySimulator {
 
     private double round2(double value) {
         return Math.round(value * 100.0) / 100.0;
-    }
-
-    private String capitalize(String s) {
-        if (s == null || s.isEmpty()) return s;
-        return Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 }

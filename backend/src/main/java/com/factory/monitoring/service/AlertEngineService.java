@@ -4,7 +4,6 @@ import com.factory.monitoring.config.TelemetryConfig;
 import com.factory.monitoring.domain.Alert;
 import com.factory.monitoring.domain.Machine;
 import com.factory.monitoring.domain.TelemetryLog;
-import com.factory.monitoring.dto.AlertDto;
 import com.factory.monitoring.repository.AlertRepository;
 import com.factory.monitoring.websocket.MachineWebSocketHandler;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,17 +26,14 @@ public class AlertEngineService {
 
     private final TelemetryConfig config;
     private final AlertRepository alertRepository;
-    private final AlertService alertService;
     private final MachineWebSocketHandler webSocketHandler;
     private final ObjectMapper objectMapper;
 
     public AlertEngineService(TelemetryConfig config,
                               AlertRepository alertRepository,
-                              AlertService alertService,
                               MachineWebSocketHandler webSocketHandler) {
         this.config = config;
         this.alertRepository = alertRepository;
-        this.alertService = alertService;
         this.webSocketHandler = webSocketHandler;
         
         this.objectMapper = new ObjectMapper();
